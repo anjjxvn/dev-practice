@@ -1,0 +1,18 @@
+folder in vscode
+  docker file
+ FROM httpd:latest
+ COPY index.html /usr/local/apache2/htdocs/
+
+  index.html file
+  code
+
+docker --version
+docker build -t image:1.0
+docker images 
+docker run -d --name container -p 5000:80 image:1.0
+docker login 
+  create a repository , hub.docker.com
+docker tag image:1.0 anjjxvn/repo:1.0
+docker push anjjxvn/repo:1.0
+docker pull anjjxvn/repo:1.0
+docker run -d --name pulled -p 8080:80 anjjxvn/repo:1.0

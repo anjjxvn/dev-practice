@@ -1,0 +1,29 @@
+git --version
+git init
+git status
+git config --gloabal user.name "anjjxvn"
+git config --global user.email "anjalik4308@gmail.com"
+git config --global --list
+
+git add .
+git commit -m "initial commit"
+git log --oneline
+
+git switch -c feature
+  make changes 
+git add .
+git commit -m "add feature branch info"
+git log --oneline
+
+git switch master
+  make changes 
+git add .
+git commit -m "update master branch info"
+git log --oneline
+
+git merge feature
+  remove the conflict markers
+git add .
+git commit -m "resolved merge conflict"
+
+git log --oneline --graph --all 

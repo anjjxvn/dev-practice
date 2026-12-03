@@ -1,0 +1,24 @@
+create maven project
+filter: org.apache.maven select quickstart
+group id devops
+artifact id lab1
+
+right click on src/test/java 
+ create new class ReadJSON
+ copy paste dependency code in pom.xml
+ create new folder JSON
+   add student.json file
+   {
+   "firstname":"",
+   "lastname":""
+   }
+   run ReadJSON
+
+
+
+   ReadJSON
+
+
+
+
+   pom.xml

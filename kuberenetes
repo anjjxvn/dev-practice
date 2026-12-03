@@ -1,0 +1,14 @@
+vs code folder
+dockerfile 
+ FROM httpd:latest
+ COPY index.html /usr/local/apache2/htdocs/
+deployment.yml
+service.yml
+index.html
+
+
+docker desktop kubernetes create cluster kubeadm
+
+kubectl version
+docker build -t kubimage:1.0 .
+docker run -d --name kubcon -p 7074:80 kubimage:1.0

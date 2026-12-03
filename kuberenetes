@@ -12,3 +12,67 @@ docker desktop kubernetes create cluster kubeadm
 kubectl version
 docker build -t kubimage:1.0 .
 docker run -d --name kubcon -p 7074:80 kubimage:1.0
+
+kubectl apply -f deployment.yml
+kubectl get deployment 
+
+kubectl apply -f service.yml
+kubectl get services
+
+scaling
+kubectl scale deployment kubimage --replicas=5
+kubectl get pods
+
+kubectl delete pod podname
+
+
+deployment.yml
+---------------------------
+
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: kuber11
+
+spec:
+  replicas: 3
+
+  selector:
+    matchLabels:
+      app: kuber11
+
+  template:
+    metadata:
+      labels:
+        app: kuber11
+
+    spec:
+      containers:
+        - name: kuber11
+          image: kuber11
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 80
+
+
+
+service.yml
+-------------------
+
+apiVersion: v1
+kind: Service
+
+metadata:
+  name: kuber11
+
+spec:
+  type: NodePort
+
+  selector:
+    app: kuber11
+
+  ports:
+    - port: 80
+      targetPort: 80
+      nodePort: 30092
